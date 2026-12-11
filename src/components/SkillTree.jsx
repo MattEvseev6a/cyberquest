@@ -12,16 +12,20 @@ export default function SkillTree({
   completedLessons,
   lessonScores = {},
   hearts,
+  username,
   onStartLesson,
   onRestoreHearts,
   t,
 }) {
+  const idleMessage = username ? `${username}! ${t.mascotIdle}` : t.mascotIdle;
+  const noHeartsMessage = username ? `${username}, ${t.mascotNoHearts}` : t.mascotNoHearts;
+
   return (
     <div>
       <Mascot
         mood={hearts === 0 ? 'alert' : 'idle'}
         label={t.mascotName}
-        message={hearts === 0 ? t.mascotNoHearts : t.mascotIdle}
+        message={hearts === 0 ? noHeartsMessage : idleMessage}
       />
 
       {hearts === 0 && (

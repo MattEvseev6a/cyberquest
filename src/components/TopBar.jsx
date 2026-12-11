@@ -1,6 +1,16 @@
-import { Shield, Flame, Zap, Heart, User, Trophy, Map } from 'lucide-react';
+import { Shield, Flame, Zap, Heart, User, Trophy, Map, LogIn, LogOut } from 'lucide-react';
 
-export default function TopBar({ activeTab, onSelectTab, progress, lang, setLang, t }) {
+export default function TopBar({
+  activeTab,
+  onSelectTab,
+  progress,
+  lang,
+  setLang,
+  user,
+  onOpenAuth,
+  onSignOut,
+  t,
+}) {
   const level = Math.floor(progress.xp / 100) + 1;
 
   return (
@@ -61,6 +71,18 @@ export default function TopBar({ activeTab, onSelectTab, progress, lang, setLang
           <Heart size={18} fill="currentColor" />
           <span>{progress.hearts}/{progress.maxHearts}</span>
         </div>
+
+        {user ? (
+          <button type="button" className="btn-cyber btn-ghost" style={{ padding: '7px 12px' }} onClick={onSignOut}>
+            <LogOut size={16} />
+            <span>{t.signOut}</span>
+          </button>
+        ) : (
+          <button type="button" className="btn-cyber btn-primary" style={{ padding: '7px 14px' }} onClick={onOpenAuth}>
+            <LogIn size={16} />
+            <span>{t.signIn}</span>
+          </button>
+        )}
       </div>
     </header>
   );

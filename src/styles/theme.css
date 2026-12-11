@@ -558,3 +558,128 @@ body {
   font-size: 0.82rem;
   color: var(--text-muted);
 }
+
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 15, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-card);
+  border: 2px solid var(--neon-cyan);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 0 36px rgba(0, 240, 255, 0.16);
+}
+
+.auth-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.cyber-input {
+  background: var(--bg-main);
+  border: 2px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 11px 14px;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.cyber-input:focus {
+  border-color: var(--neon-cyan);
+}
+
+.auth-error {
+  background: rgba(255, 42, 109, 0.14);
+  border: 1px solid var(--neon-pink);
+  color: #ffb3c9;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  margin-bottom: 14px;
+}
+
+.auth-info {
+  background: rgba(0, 255, 157, 0.12);
+  border: 1px solid var(--neon-green);
+  color: #b7ffe2;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  margin-bottom: 14px;
+}
+
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.leaderboard-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+.leaderboard-row.is-me {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.08);
+}
+
+.lb-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lb-rank {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  width: 34px;
+  color: var(--text-muted);
+}
+
+.lb-rank.top-1 { color: var(--neon-gold); }
+.lb-rank.top-2 { color: #e2e8f0; }
+.lb-rank.top-3 { color: #f59e0b; }
+
+.lb-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
